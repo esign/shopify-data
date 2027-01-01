@@ -40,5 +40,10 @@ class ProductVariantDto extends Data
         public ?Collection $metafields = null,
         public ?string $createdAt = null,
         public ?string $updatedAt = null,
+        public ?bool $inCollection = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: ProductVariantComplianceDto::class)]
+        public ?Collection $compliance = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: ApplicableFeeDto::class)]
+        public ?Collection $applicableFees = null,
     ) {}
 }

@@ -26,5 +26,6 @@ class FulfillmentOrderDestinationDto extends Data
         public ?string $phone = null,
         public ?string $province = null,
         public ?string $zip = null,
+        public ?string $provinceCode = null,
     ) {}
 }

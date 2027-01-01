@@ -27,5 +27,7 @@ class DraftOrderLineItemInput extends BaseInput
         public ?MoneyInput $originalUnitPriceWithCurrency = null,
         public ?MoneyInput $priceOverride = null,
         public ?string $uuid = null,
+        /** Only applies to variant line items. */
+        public ?string $sellingPlanId = null,
     ) {}
 }

@@ -62,5 +62,12 @@ class OrderDto extends Data
         public ?bool $confirmed = null,
         public ?bool $closed = null,
         public ?bool $fulfillable = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: FeeLineDto::class)]
+        public ?Collection $feeLines = null,
+        public ?MoneyBagDto $totalFeesSet = null,
+        public ?MoneyBagDto $currentTotalFeesSet = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: OrderWriteOffDto::class)]
+        public ?Collection $writeOffs = null,
+        public ?MoneyBagDto $totalWrittenOffSet = null,
     ) {}
 }

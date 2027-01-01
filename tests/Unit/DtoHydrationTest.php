@@ -3,17 +3,22 @@
 namespace Esign\ShopifyData\Tests\Unit;
 
 use Esign\ShopifyData\DTOs\CollectionDto;
+use Esign\ShopifyData\DTOs\CollectionMembershipDto;
 use Esign\ShopifyData\DTOs\CollectionRuleDto;
 use Esign\ShopifyData\DTOs\CustomerPhoneNumberDto;
 use Esign\ShopifyData\DTOs\CustomerSmsMarketingConsentDto;
 use Esign\ShopifyData\DTOs\DraftOrderDto;
 use Esign\ShopifyData\DTOs\DraftOrderLineItemDto;
+use Esign\ShopifyData\DTOs\FeeLineDto;
 use Esign\ShopifyData\DTOs\FulfillmentOrderDto;
 use Esign\ShopifyData\DTOs\FulfillmentOrderLineItemDto;
+use Esign\ShopifyData\DTOs\InventoryItemDto;
 use Esign\ShopifyData\DTOs\InventoryLevelDto;
+use Esign\ShopifyData\DTOs\InventoryLocationItemDto;
 use Esign\ShopifyData\DTOs\LineItemDto;
 use Esign\ShopifyData\DTOs\MarketDto;
 use Esign\ShopifyData\DTOs\MoneyV2Dto;
+use Esign\ShopifyData\DTOs\OrderDto;
 use Esign\ShopifyData\DTOs\OrderTransactionDto;
 use Esign\ShopifyData\DTOs\ProductDto;
 use Esign\ShopifyData\DTOs\ProductVariantBarcodeDto;
@@ -220,6 +225,60 @@ class DtoHydrationTest extends TestCase
         $this->assertCount(0, $market->childMarkets);
         $this->assertInstanceOf(ReturnPolicyProfileDto::class, $market->returnPolicyProfile);
         $this->assertTrue($market->returnPolicyProfile->default);
+    }
+
+    public function test_hydrates_inventory_location_items_and_packed_dimensions(): void
+    {
+        $item = InventoryItemDto::from([
+            'id' => 'gid://shopify/InventoryItem/1',
+            'measurement' => [
+                'packedDimensions' => ['length' => 30, 'width' => 20.5, 'height' => 10, 'unit' => 'CENTIMETERS'],
+            ],
+            'inventoryLocationItems' => ['nodes' => [[
+                'id' => 'gid://shopify/InventoryLocationItem/1',
+                'available' => 8,
+                'onHand' => 10,
+                'inventoryBinItems' => ['nodes' => [
+                    ['quantity' => 10, 'inventoryBin' => ['name' => 'A-01', 'isDefault' => true]],
+                ]],
+            ]]],
+        ]);
+
+        $this->assertSame(20.5, $item->measurement->packedDimensions->width);
+        $locationItem = $item->inventoryLocationItems->first();
+        $this->assertInstanceOf(InventoryLocationItemDto::class, $locationItem);
+        $this->assertSame(8, $locationItem->available);
+        $this->assertSame('A-01', $locationItem->inventoryBinItems->first()->inventoryBin->name);
+    }
+
+    public function test_hydrates_collection_memberships(): void
+    {
+        $product = ProductDto::from([
+            'collectionMemberships' => ['nodes' => [
+                ['collection' => ['title' => 'Sale']],
+                ['collection' => ['title' => 'New'], 'variants' => ['nodes' => [['title' => 'Large']]]],
+            ]],
+        ]);
+
+        $this->assertInstanceOf(CollectionMembershipDto::class, $product->collectionMemberships->first());
+        $this->assertNull($product->collectionMemberships->first()->variants);
+        $this->assertSame('Large', $product->collectionMemberships->last()->variants->first()->title);
+    }
+
+    public function test_hydrates_order_fee_lines_and_write_offs(): void
+    {
+        $order = OrderDto::from([
+            'feeLines' => ['nodes' => [[
+                'title' => 'Handling',
+                'totalSet' => ['shopMoney' => ['amount' => '5.00', 'currencyCode' => 'EUR']],
+                'target' => ['__typename' => 'Order'],
+            ]]],
+            'writeOffs' => ['nodes' => [['kind' => 'WAIVED']]],
+        ]);
+
+        $this->assertInstanceOf(FeeLineDto::class, $order->feeLines->first());
+        $this->assertSame('5.00', $order->feeLines->first()->totalSet->shopMoney->amount);
+        $this->assertSame('WAIVED', $order->writeOffs->first()->kind);
     }
 
     public function test_giant_enums_contain_expected_values(): void

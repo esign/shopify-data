@@ -19,5 +19,7 @@ class FulfillmentInput extends BaseInput
         public ?FulfillmentTrackingInput $trackingInfo = null,
         public ?bool $notifyCustomer = null,
         public ?FulfillmentOriginAddressInput $originAddress = null,
+        /** @var FulfillmentSourceBinAllocationInput[]|null Bins the fulfilled quantities were picked from (max 512). */
+        public ?array $sourceBinAllocations = null,
     ) {}
 }

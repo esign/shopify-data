@@ -29,5 +29,7 @@ class RefundDto extends Data
         public ?Collection $transactions = null,
         public ?string $createdAt = null,
         public ?string $updatedAt = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: RefundFeeLineDto::class)]
+        public ?Collection $feeLines = null,
     ) {}
 }

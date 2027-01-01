@@ -27,5 +27,7 @@ class SellingPlanGroupInput extends BaseInput
         public ?array $sellingPlansToUpdate = null,
         /** @var string[]|null IDs of selling plans to delete. */
         public ?array $sellingPlansToDelete = null,
+        /** Opts the group into eligible Cart Transform operations. */
+        public ?bool $preservesTransformations = null,
     ) {}
 }

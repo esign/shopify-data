@@ -59,5 +59,8 @@ class DraftOrderDto extends Data
         public ?string $completedAt = null,
         public ?string $createdAt = null,
         public ?string $updatedAt = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: DraftOrderFeeLineDto::class)]
+        public ?Collection $feeLines = null,
+        public ?MoneyBagDto $totalFeesSet = null,
     ) {}
 }

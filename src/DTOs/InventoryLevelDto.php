@@ -20,6 +20,7 @@ class InventoryLevelDto extends Data
         public ?string $id = null,
         public ?InventoryItemDto $item = null,
         public ?LocationDto $location = null,
+        /** @deprecated As of 2027-01, use $available, $incoming, $committed and $onHand on InventoryLocationItemDto instead. For damaged, quality_control, safety_stock and reserved, use InventoryBinItemDto::$quantity. */
         #[WithCast(NodesToCollectionOfModelsCaster::class, model: InventoryQuantityDto::class)]
         public ?Collection $quantities = null,
         public ?bool $canDeactivate = null,

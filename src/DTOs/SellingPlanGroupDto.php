@@ -34,5 +34,6 @@ class SellingPlanGroupDto extends Data
         #[WithCast(NodesToCollectionOfModelsCaster::class, model: ProductDto::class)]
         public ?Collection $products = null,
         public ?string $createdAt = null,
+        public ?bool $preservesTransformations = null,
     ) {}
 }

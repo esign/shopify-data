@@ -15,5 +15,6 @@ class InventoryItemMeasurementInput extends BaseInput
 {
     public function __construct(
         public ?WeightInput $weight = null,
+        public ?InventoryItemPackedDimensionsInput $packedDimensions = null,
     ) {}
 }

@@ -29,5 +29,9 @@ class MediaImageDto extends Data
         public ?MediaImageOriginalSourceDto $originalSource = null,
         public ?string $createdAt = null,
         public ?string $updatedAt = null,
+        public ?string $name = null,
+        public ?string $path = null,
+        public ?string $parentDirectoryId = null,
+        public ?string $blake3Hash = null,
     ) {}
 }

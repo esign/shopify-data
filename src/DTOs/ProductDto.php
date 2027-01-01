@@ -47,5 +47,7 @@ class ProductDto extends Data
         public ?Collection $media = null,
         #[WithCast(NodesToCollectionOfModelsCaster::class, model: MetafieldDto::class)]
         public ?Collection $metafields = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: CollectionMembershipDto::class)]
+        public ?Collection $collectionMemberships = null,
     ) {}
 }

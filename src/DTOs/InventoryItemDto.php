@@ -32,7 +32,9 @@ class InventoryItemDto extends Data
         public ?ProductVariantDto $variant = null,
         #[WithCast(NodesToCollectionOfModelsCaster::class, model: ProductVariantDto::class)]
         public ?Collection $variants = null,
+        /** @deprecated As of 2027-01, use $inventoryLocationItems instead. For damaged, quality_control, safety_stock and reserved quantities, use InventoryBinItemDto::$quantity. */
         public ?InventoryLevelDto $inventoryLevel = null,
+        /** @deprecated As of 2027-01, use $inventoryLocationItems instead. For damaged, quality_control, safety_stock and reserved quantities, use InventoryBinItemDto::$quantity. */
         #[WithCast(NodesToCollectionOfModelsCaster::class, model: InventoryLevelDto::class)]
         public ?Collection $inventoryLevels = null,
         public ?CountDto $locationsCount = null,
@@ -41,5 +43,9 @@ class InventoryItemDto extends Data
         public ?string $legacyResourceId = null,
         public ?string $createdAt = null,
         public ?string $updatedAt = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: InventoryLocationItemDto::class)]
+        public ?Collection $inventoryLocationItems = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: InventoryBinItemDto::class)]
+        public ?Collection $inventoryBinItems = null,
     ) {}
 }
