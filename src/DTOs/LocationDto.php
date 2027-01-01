@@ -39,5 +39,12 @@ class LocationDto extends Data
         public ?Collection $metafields = null,
         public ?string $createdAt = null,
         public ?string $updatedAt = null,
+        public ?int $binCount = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: InventoryBinDto::class)]
+        public ?Collection $inventoryBins = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: InventoryCountDto::class)]
+        public ?Collection $inventoryCounts = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: InventoryLocationItemDto::class)]
+        public ?Collection $inventoryLocationItems = null,
     ) {}
 }

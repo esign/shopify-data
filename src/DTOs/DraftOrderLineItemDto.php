@@ -43,5 +43,6 @@ class DraftOrderLineItemDto extends Data
         public ?Collection $taxLines = null,
         #[WithCast(NodesToCollectionOfModelsCaster::class, model: AttributeDto::class)]
         public ?Collection $customAttributes = null,
+        public ?DraftOrderSellingPlanApplicationDto $sellingPlanApplication = null,
     ) {}
 }

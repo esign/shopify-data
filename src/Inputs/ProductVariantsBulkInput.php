@@ -37,5 +37,7 @@ class ProductVariantsBulkInput extends BaseInput
         public ?bool $requiresComponents = null,
         public ?string $taxCode = null,
         public ?bool $taxable = null,
+        /** @var ProductVariantComplianceInput[]|null Only supported by productVariantsBulkUpdate; unlisted declarations are left unchanged. */
+        public ?array $compliance = null,
     ) {}
 }

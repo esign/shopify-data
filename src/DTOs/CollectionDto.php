@@ -37,5 +37,8 @@ class CollectionDto extends Data
         public ?Collection $metafields = null,
         public ?string $legacyResourceId = null,
         public ?string $updatedAt = null,
+        public ?bool $hasVariant = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: CollectionMembershipDto::class)]
+        public ?Collection $memberships = null,
     ) {}
 }

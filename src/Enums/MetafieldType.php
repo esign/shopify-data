@@ -24,6 +24,7 @@ enum MetafieldType: string
     case WEIGHT = 'weight';
 
     case ARTICLE_REFERENCE = 'article_reference';
+    case BLOG_REFERENCE = 'blog_reference';
     case COLLECTION_REFERENCE = 'collection_reference';
     case COMPANY_REFERENCE = 'company_reference';
     case CUSTOMER_REFERENCE = 'customer_reference';
@@ -36,6 +37,7 @@ enum MetafieldType: string
     case VARIANT_REFERENCE = 'variant_reference';
 
     case LIST_ARTICLE_REFERENCE = 'list.article_reference';
+    case LIST_BLOG_REFERENCE = 'list.blog_reference';
     case LIST_COLLECTION_REFERENCE = 'list.collection_reference';
     case LIST_COLOR = 'list.color';
     case LIST_CUSTOMER_REFERENCE = 'list.customer_reference';

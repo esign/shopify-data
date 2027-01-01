@@ -40,5 +40,9 @@ class LineItemDto extends Data
         public ?Collection $discountAllocations = null,
         public ?bool $requiresShipping = null,
         public ?bool $taxable = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: FeeLineDto::class)]
+        public ?Collection $feeLines = null,
+        /** Union type list (ReturnPromise), kept as raw array. */
+        public ?array $returnPromises = null,
     ) {}
 }

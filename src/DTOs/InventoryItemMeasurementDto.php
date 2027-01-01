@@ -16,5 +16,6 @@ class InventoryItemMeasurementDto extends Data
     public function __construct(
         public ?string $id = null,
         public ?WeightDto $weight = null,
+        public ?InventoryItemPackedDimensionsDto $packedDimensions = null,
     ) {}
 }

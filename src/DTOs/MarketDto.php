@@ -34,5 +34,6 @@ class MarketDto extends Data
         public ?ReturnPolicyProfileDto $returnPolicyProfile = null,
         #[WithCast(NodesToCollectionOfModelsCaster::class, model: MetafieldDto::class)]
         public ?Collection $metafields = null,
+        public ?MarketFeesDto $fees = null,
     ) {}
 }

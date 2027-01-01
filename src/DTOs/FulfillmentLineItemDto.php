@@ -2,6 +2,9 @@
 
 namespace Esign\ShopifyData\DTOs;
 
+use Esign\ShopifyData\Casts\NodesToCollectionOfModelsCaster;
+use Illuminate\Support\Collection;
+use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
 
 /**
@@ -19,5 +22,7 @@ class FulfillmentLineItemDto extends Data
         public ?int $quantity = null,
         public ?MoneyBagDto $originalTotalSet = null,
         public ?MoneyBagDto $discountedTotalSet = null,
+        #[WithCast(NodesToCollectionOfModelsCaster::class, model: FulfillmentLineItemBinQuantityDto::class)]
+        public ?Collection $binQuantities = null,
     ) {}
 }

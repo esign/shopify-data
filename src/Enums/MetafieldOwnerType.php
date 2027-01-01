@@ -32,6 +32,7 @@ enum MetafieldOwnerType: string
     case PAYMENT_CUSTOMIZATION = 'PAYMENT_CUSTOMIZATION';
     case PRODUCT = 'PRODUCT';
     case PRODUCTVARIANT = 'PRODUCTVARIANT';
+    case PURCHASE_ORDER = 'PURCHASE_ORDER';
     case SELLING_PLAN = 'SELLING_PLAN';
     case SHOP = 'SHOP';
     case TRANSFER = 'TRANSFER';

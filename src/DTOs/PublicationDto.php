@@ -20,5 +20,6 @@ class PublicationDto extends Data
         public ?bool $supportsFuturePublishing = null,
         /** Interface type (Catalog), kept as raw array. */
         public ?array $catalog = null,
+        public ?string $managedBy = null,
     ) {}
 }
